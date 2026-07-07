@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mood Music Chatbot</title>
+  <style>
+    /* Root colors */
+    :root {
+      --bg-light: #eef3fc;
+      --bg-dark: #1c1c1c;
+      --text-light: #000;
+      --text-dark: #fff;
+      --bot-msg-bg-light: #d6e3ff;
+      --bot-msg-bg-dark: #2d2f36;
+      --user-msg-bg-light: #4d90fe;
+      --user-msg-bg-dark: #007bff;
+      --card-bg-light: #ffffff;
+      --card-bg-dark: #2b2b2b;
+
+      /* Top navbar colors */
+      --navbar-bg-light: #4d90fe;
+      --navbar-bg-dark: #222;
+      --navbar-text-light: #fff;
+      --navbar-text-dark: #ddd;
+      --dropdown-bg-light: #ffffff;
+      --dropdown-bg-dark: #333;
+      --dropdown-text-light: #000;
+      --dropdown-text-dark: #eee;
+    }
+
+    /* Body and theme */
+    body {
+      font-family: Arial, sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-light);
+      margin: 0;
+      padding: 0;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    body.dark {
+      background-color: var(--bg-dark);
+      color: var(--text-dark);
+    }
+
+    /* Top navigation bar (copied from your original chatbot.html style) */
+    .topnav {
+      background-color: var(--navbar-bg-light);
+      overflow: hidden;
+      position: sticky;
+      top: 0;
+      z-index: 9999;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      transition: background-color 0.3s;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 20px;
+    }
+    body.dark .topnav {
+      background-color: var(--navbar-bg-dark);
+    }
+
+    .topnav a.logo {
+      color: var(--navbar-text-light);
+      font-weight: bold;
+      font-size: 1.2rem;
+      text-decoration: none;
+    }
+    body.dark .topnav a.logo {
+      color: var(--navbar-text-dark);
+    }
+
+    .topnav .nav-right {
+      display: flex;
+      align-items: center;
+    }
+
+    .topnav .welcome {
+      color: var(--navbar-text-light);
+      margin-right: 15px;
+      font-weight: 500;
+    }
+    body.dark .topnav .welcome {
+      color: var(--navbar-text-dark);
+    }
+
+    /* Dropdown styling */
+    .dropdown {
+      position: relative;
+      display: inline-block;
+    }
+    .dropdown-btn {
+      background: none;
+      border: none;
+      color: var(--navbar-text-light);
+      font-size: 1rem;
+      cursor: pointer;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 6px;
+      transition: background-color 0.2s;
+    }
+    .dropdown-btn:hover, .dropdown-btn:focus {
+      background-color: rgba(255,255,255,0.2);
+      outline: none;
+    }
+    body.dark .dropdown-btn {
+      color: var(--navbar-text-dark);
+    }
+    body.dark .dropdown-btn:hover, body.dark .dropdown-btn:focus {
+      background-color: rgba(255,255,255,0.1);
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      right: 0;
+      background-color: var(--dropdown-bg-light);
+      min-width: 140px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+      border-radius: 8px;
+      z-index: 10000;
+      font-weight: normal;
+      transition: background-color 0.3s;
+    }
+    body.dark .dropdown-content {
+      background-color: var(--dropdown-bg-dark);
+    }
+    .dropdown-content a {
+      color: var(--dropdown-text-light);
+      padding: 10px 15px;
+      text-decoration: none;
+      display: block;
+      border-radius: 6px;
+    }
+    body.dark .dropdown-content a {
+      color: var(--dropdown-text-dark);
+    }
+    .dropdown-content a:hover {
+      background-color: #e0e0e0;
+    }
+    body.dark .dropdown-content a:hover {
+      background-color: #444;
+    }
+
+    .dropdown.show .dropdown-content {
+      display: block;
+    }
+
+    /* Chat container */
+    .chat-container {
+      max-width: 700px;
+      margin: 80px auto 30px;
+      background-color: var(--card-bg-light);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+      transition: background-color 0.3s;
+    }
+    body.dark .chat-container {
+      background-color: var(--card-bg-dark);
+    }
+
+    /* Messages styling */
+    .messages {
+      max-height: 400px;
+      overflow-y: auto;
+      margin-bottom: 20px;
+    }
+
+    .msg {
+      margin: 10px 0;
+      padding: 10px 15px;
+      border-radius: 20px;
+      max-width: 80%;
+      word-wrap: break-word;
+    }
+
+    .user {
+      background-color: var(--user-msg-bg-light);
+      color: white;
+      margin-left: auto;
+    }
+
+    .bot {
+      background-color: var(--bot-msg-bg-light);
+      color: #333;
+      margin-right: auto;
+    }
+
+    body.dark .user {
+      background-color: var(--user-msg-bg-dark);
+    }
+
+    body.dark .bot {
+      background-color: var(--bot-msg-bg-dark);
+      color: white;
+    }
+
+    /* Input area */
+    #inputBox {
+      width: 70%;
+      padding: 12px;
+      font-size: 16px;
+      border-radius: 20px;
+      border: 1px solid #ccc;
+    }
+
+    #sendBtn,
+    #voiceBtn {
+      padding: 12px 18px;
+      margin-left: 10px;
+      font-size: 16px;
+      border: none;
+      border-radius: 20px;
+      background: #4d90fe;
+      color: white;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    #sendBtn:hover,
+    #voiceBtn:hover {
+      background-color: #357ae8;
+    }
+
+    iframe {
+      margin-top: 15px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Navigation Bar -->
+  <div class="topnav">
+    <a href="dashboard.html" class="logo">← Back to Dashboard</a>
+    <div class="nav-right">
+      <div class="welcome" id="welcomeUser">Welcome, User</div>
+      <div class="dropdown" id="userDropdown">
+        <button class="dropdown-btn" id="dropdownBtn">Menu ▼</button>
+        <div class="dropdown-content" id="dropdownContent">
+          <a href="profile.html">Profile</a>
+          <a href="settings.html">Settings</a>
+          <a href="logout.html">Logout</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chatbot container -->
+  <div class="chat-container">
+    <div class="messages" id="chatMessages"></div>
+    <div style="display: flex;">
+      <input type="text" id="inputBox" placeholder="Tell me how you're feeling..." autocomplete="off" />
+      <button id="sendBtn">Send</button>
+      <button id="voiceBtn" title="Voice input">🎤</button>
+    </div>
+  </div>
+
+  <script>
+    // Sync dark mode from localStorage
+    const theme = localStorage.getItem("theme");
+    if (theme === "dark") {
+      document.body.classList.add("dark");
+    }
+
+    // Sample: Set welcome user from localStorage or default
+    const username = localStorage.getItem("username") || "User";
+    document.getElementById("welcomeUser").textContent = `Welcome, ${username}`;
+
+    // Dropdown toggle
+    const dropdown = document.getElementById("userDropdown");
+    const dropdownBtn = document.getElementById("dropdownBtn");
+    const dropdownContent = document.getElementById("dropdownContent");
+
+    dropdownBtn.addEventListener("click", () => {
+      dropdown.classList.toggle("show");
+    });
+
+    // Close dropdown if clicked outside
+    window.addEventListener("click", (event) => {
+      if (!dropdown.contains(event.target)) {
+        dropdown.classList.remove("show");
+      }
+    });
+
+    const moods = {
+      happy: "upbeat party hits",
+      sad: "soothing sad music",
+      relaxed: "calm chillout music",
+      excited: "high energy music",
+      anxiety: "relaxing instrumental music",
+    };
+
+    const greetings = ["hello", "hi", "hey", "how are you"];
+    const chat = document.getElementById("chatMessages");
+
+    function addMessage(msg, sender = "bot") {
+      const div = document.createElement("div");
+      div.className = "msg " + sender;
+      div.textContent = msg;
+      chat.appendChild(div);
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    function addYouTubeResults(videos) {
+      videos.forEach(video => {
+        const iframe = document.createElement("iframe");
+        iframe.width = "100%";
+        iframe.height = "315";
+        iframe.src = `https://www.youtube.com/embed/${video.id.videoId}`;
+        iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+        iframe.allowFullscreen = true;
+        chat.appendChild(iframe);
+        chat.scrollTop = chat.scrollHeight;
+      });
+    }
+
+    async function fetchSongs(query) {
+      const API_KEY = "AIzaSyCk9CKB3fKClphAIokYFxZRh66HrOTfrvU";
+      const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&maxResults=3&q=${encodeURIComponent(query)}&type=video&key=${API_KEY}`;
+      const res = await fetch(url);
+      const data = await res.json();
+      return data.items || [];
+    }
+
+    async function handleUserInput(input) {
+      addMessage(input, "user");
+      const cleaned = input.toLowerCase().trim();
+
+      if (greetings.includes(cleaned)) {
+        addMessage("Hi there! Tell me how you're feeling and I'll find music for you.");
+        return;
+      }
+
+      const moodKey = Object.keys(moods).find(m => cleaned.includes(m));
+      if (moodKey) {
+        addMessage(`You're feeling ${moodKey}? Let me play something for that!`);
+        const videos = await fetchSongs(moods[moodKey]);
+        addYouTubeResults(videos);
+      } else {
+        addMessage("I'm not sure I caught that mood — try words like happy, sad, excited, anxiety...");
+      }
+    }
+
+    document.getElementById("sendBtn").addEventListener("click", () => {
+      const input = document.getElementById("inputBox").value;
+      if (input.trim() !== "") {
+        handleUserInput(input);
+        document.getElementById("inputBox").value = "";
+      }
+    });
+
+    document.getElementById("voiceBtn").addEventListener("click", () => {
+      const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+      recognition.lang = "en-US";
+      recognition.start();
+
+      recognition.onresult = event => {
+        const voiceInput = event.results[0][0].transcript;
+        document.getElementById("inputBox").value = voiceInput;
+        handleUserInput(voiceInput);
+      };
+
+      recognition.onerror = event => {
+        alert("Voice input error: " + event.error);
+      };
+    });
+  </script>
+</body>
+</html>
