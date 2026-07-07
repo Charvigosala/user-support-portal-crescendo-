@@ -168,22 +168,11 @@ This project builds on prior research in emotion-aware music recommendation, inc
 
 ---
 
-## 👩‍💻 Authors
-
-- **E.A. Tanushree** — Student, CSE, MGIT
-- **G.V. Charvi** — Student, CSE, MGIT
-- **Dr. Ch. Ramesh Babu** — Associate Professor, CSE, MGIT
-- **Dr. Meera Alphy** — Assistant Professor, CSE, MGIT
-- **Dr. K. Sreekala** — Assistant Professor, CSE, MGIT
-- **Y. Pavan Narasimha Rao** — Assistant Professor, CSE, MGIT
-
----
-
 ## 📄 Citation
 
 If you reference this work, please cite:
 
-> E.A. Tanushree, G.V. Charvi, Dr. Ch. Ramesh Babu, Dr. Meera Alphy, Dr. K. Sreekala, & Y. Pavan Narasimha Rao. (2025). _CRESCENDO: A Web Application for Mood Based Music Player._ Journal of Research and Reviews in Human Computer Interaction, 1(3), 1–9. https://doi.org/10.5281/zenodo.15728580
+> G.V. Charvi,E.A. Tanushree, Dr. Ch. Ramesh Babu, Dr. Meera Alphy, Dr. K. Sreekala, & Y. Pavan Narasimha Rao. (2025). _CRESCENDO: A Web Application for Mood Based Music Player._ Journal of Research and Reviews in Human Computer Interaction, 1(3), 1–9. https://doi.org/10.5281/zenodo.15728580
 
 ---
 
